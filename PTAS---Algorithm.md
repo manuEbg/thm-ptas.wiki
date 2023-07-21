@@ -1,4 +1,16 @@
 ## Wording
+
+### Tree Decomposition
+
+A Tree Decomposition of a graph $G$ is a mapping into a tree $G'$ such that each vertex (usually called a bag) $B \in V'$ of the tree $G'$ contains a set of vertices
+
+$$Edge(u,v,G) : u,v \text{ are adjacent in } G$$
+
+$$\forall v \forall u \in V (\\Edge(u,v) \implies (\exists B \in V'(u,v \in B))\forall B \in V'(\forall v \in B \forall B' in V' (v \in B' \implies (B = B' \lor Edge(B,B') \lor \exists B'' \in V'(v \in B'' \land Edge(B,B'',V') \land Edge(B',B'',V')$$ 
+from the original graph $G$ that meets the following requirement:
+
+- each Set of Vertices (usually called a _bag_) 
+
 ### Doubly Connected Edge List (DCEL)
 
 ### Dualgraph

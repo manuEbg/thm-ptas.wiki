@@ -13,7 +13,7 @@ And performs multiple rounds. One for each $k_i \in \\{2,...,k\\}$.
 
 A round with param $k$ and $i$ consists of the following phases:
 
-1. remove each ring where $level(ring) \\; mod \\; k \equiv i$ and extract donuts
+1. remove each ring where $level(ring) \\; mod \\; k + 1 \equiv i$ and extract donuts
 2. Triangulate each donut
 3. Approximate tree decomposition for each donut
 4. Use tree decomposition to solve problem for each donut

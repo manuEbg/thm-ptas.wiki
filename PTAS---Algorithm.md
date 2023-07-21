@@ -24,7 +24,7 @@ A graph $G$ has a tree width of $k$ if a Tree Decomposition of G exists that has
 
 The Dualgraph $DG$ of a planar Graph $G$ contains:
 - a vertex for each face of $G$
-- an edge between two vertices if their asoziated faces are neighboured in $G$
+- an edge between two vertices if their associated faces are neighboured in $G$
 
 ### Seperators
 
@@ -44,6 +44,16 @@ All vertices in a planar Graph $G$ that have the same distance from a chosen ver
 ### Donut
 We call the set of vertices between two Ring-Separators (different distances from the same vertex) a donut.
 
+## Computing _maximum independent set_ on donuts
+In order to compute a _maximum independent set_ for a donut with the help of dynamic programming we need a tree decomposition for donut. To do so we use the spanning tree computed to separate the graph into donuts to separate the donuts in different slices. This implementation of PTAS on planar graphs uses the following algorithm to approximate a tree decomposition for a donut.
+
+#### Approximate a tree decomposition
+
+1. Triangulate the donut
+2. Build the dual graph for the triangulated donut and remove all edges that are a result of faces being neighboured via an edge contained in the spanning tree
+3. $\forall$ vertices in the dual graph: create a bag containing all the vertices in the associated face and their predecessors in the spanning tree.
+
+Since the path from a vertex to the root of the spanning tree contained in the donut is at most $k$ vertices long and the number of vertices per face in triangulated graph is $3$ , the resulting tree decomposition has at most $3k$ vertices in each bag. Therefore it is possible to calculate a _maximum independent set_ in $\mathcal{O}(2^{3k} * k^{\mathcal{O}(1)} * n)=\mathcal{O}(8^k * k^{\mathcal{O}(1)} * n)$ where $k$ is the width of the donut and $n$ is the number of vertices in that donut.
 
 ## Algorithm
 

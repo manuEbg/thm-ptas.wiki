@@ -20,9 +20,9 @@ A _nice_ tree decomposition $N = (X, T)$ where $X$ is the set of bags and $T$ is
 
 |   | Kind | Definition |
 |---|------|------------|
-| 1. | __Leaf node__ | $\forall x \in X : leaf(x) \implies \textbar B(x) \textbar = 1$
-| 2. | __Introduce node__ | $\forall x \in X : intro(x) \implies root(T) = x \lor \exists ! v \in V : B(parent(x)) = B(x) \cup \textbraceleft v \textbraceright$ |
-| 3. | __Forget node__ | $\forall x \in X : forget(x) \implies root(T) = x \lor \exists ! v \in V : B(parent(x)) \cup \textbraceleft v \textbraceright = B(x)$ |
+| 1. | __Leaf node__ | $\forall x \in X : leaf(x) \implies \textbar children(x) \textbar = 0 \land \textbar B(x) \textbar = 1$
+| 2. | __Introduce node__ | $\forall x \in X : intro(x) \implies \textbar children(x) \textbar = 1 \land (root(T) = x \lor \exists ! v \in V : B(parent(x)) = B(x) \cup \textbraceleft v \textbraceright$) |
+| 3. | __Forget node__ | $\forall x \in X : forget(x) \implies \textbar children(x) \textbar = 1 \land (root(T) = x \lor \exists ! v \in V : B(parent(x)) \cup \textbraceleft v \textbraceright = B(x))$ |
 | 4. |  __Join node__ | $\forall x \in X : join(x) \implies \textbar children(x) \textbar = 2 \land \forall x' \in X : E_T(x, x') \implies B(x) = B(x')$ |
 
 These constraints ensure that the tree decomposition is a binary tree and every bag's vertex set difference to any of its neighbors is at most 1.

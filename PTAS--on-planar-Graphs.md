@@ -28,7 +28,7 @@ In order to compute a _maximum independent set_ for a donut with the help of dyn
 2. Build the dual graph for the triangulated donut and remove all edges that are a result of faces being neighboured via an edge contained in the spanning tree
 3. $\forall$ vertices in the dual graph: create a bag containing all the vertices in the associated face and their predecessors in the spanning tree.
 
-Since the path from a vertex to the root of the spanning tree contained in the donut is at most $k$ vertices long and the number of vertices per face in triangulated graph is $3$ , the resulting tree decomposition has at most $3k$ vertices in each bag. Therefore it is possible to calculate a _maximum independent set_ in $\mathcal{O}(2^{3k} * k^{\mathcal{O}(1)} * n_d)=\mathcal{O}(8^k * k^{\mathcal{O}(1)} * n_d)$ where $k$ is thickness size of the donut and $n_d$ is the number of vertices in that donut.
+Since the path from a vertex to the root of the spanning tree contained in the donut is at most $k$ vertices long and the number of vertices per face in triangulated graph is $3$ , the resulting tree decomposition has at most $3k$ vertices in each bag. Therefore it is possible to calculate a _maximum independent set_ in $\mathcal{O}(2^{3k} * k^{\mathcal{O}(1)} * n_d)=\mathcal{O}(8^k * k^{\mathcal{O}(1)} * n_d)$ where $k$ is thickness of the donut and $n_d$ is the number of vertices in that donut.
 
 #### Combining the solutions 
 

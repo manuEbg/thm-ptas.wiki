@@ -2,14 +2,21 @@
 
 ### Tree Decomposition
 
-A Tree Decomposition of a graph $G$ is a mapping into a tree $G'$ such that each vertex (usually called a bag) $B \in V'$ of the tree $G'$ contains a set of vertices
+A Tree Decomposition of a graph $G$ is a mapping into a tree $G'$ such that each vertex (usually called a bag) $B \in V'$ of the tree $G'$ contains a set of vertices from the original graph $G$ that meets the following requirement:
 
 $$Edge(u,v,G) : u,v \text{ are adjacent in } G$$
 
-$$\forall v \forall u \in V (\\Edge(u,v) \implies (\exists B \in V'(u,v \in B))\forall B \in V'(\forall v \in B \forall B' in V' (v \in B' \implies (B = B' \lor Edge(B,B') \lor \exists B'' \in V'(v \in B'' \land Edge(B,B'',V') \land Edge(B',B'',V')$$ 
-from the original graph $G$ that meets the following requirement:
+$$TDPath(B,B',v) : (v \in B \land v \in B') \land (B = B' \lor Edge(B,B',G') \lor \exists B'' \in G'(TDPath(B,B'',v) \land TDPath(B',B'',v)))$$
 
-- each Set of Vertices (usually called a _bag_) 
+$$\forall v \forall u \in V (Edge(u,v) \implies (\exists B \in V'(u,v \in B))\forall B \in V'(\forall v \in B \forall B' in V' (v \in B' \implies TDPath(B,B',v)$$ 
+
+This means, that:
+- if vertices $u$ and $v$ are adjacent in $G$ there is a Bag $B$ in $G'$ containing both vertices $u$ and $v$
+- all Bags $B$ that contain the same vertex $v$ form a path in $G'$. All bags in this path contain vertex v.
+
+#### Tree Width
+
+A graph $G$ has a tree width of $k$ if a Tree Decomposition of G exists that has no more than $k + 1$ vertices in each bag.
 
 ### Doubly Connected Edge List (DCEL)
 

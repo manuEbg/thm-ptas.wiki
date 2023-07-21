@@ -10,23 +10,7 @@ The Dualgraph $DG$ of a planar Graph $G$ contains:
 - a vertex for each face of $G$
 - an edge between two vertices if their associated faces are neighboured in $G$
 
-### Seperators
 
-A Separator for a Graph $G$ is a subset of vertices $S \subset V$ such that $V \setminus S$ is split into two components $A$ and $B$ so that
-$\forall u \in A : \forall v \in B : \lnot Edge(u,v,G)$. Separating graphs into disconnected components is helpful for the application of _Divide and Conquer_ algorithms.
-
-### Planar Separators
-
-There are multiple ways to separate planar graphs efficently. To compute an approximation using the PTAS for planar graphs we need two different types of planar separators:
-
-### Spanning Tree
-A Spanning Tree $ST$ of a planar Graph $G$ can be used to hierarchal separate $G$. This means that the sub tree $ST'$ started from a vertex $v \in ST$ contains all the vertices of a _slice_ of $G$. The outer hull of that _slice_ is a separator for $G$, separating $G$ in vertices _inside_ the slice and vertices left in $G$.
-
-### Ring-Separator
-All vertices in a planar Graph $G$ that have the same distance from a chosen vertex form a ring. Removing these vertices leaves the Graph with two disconnected components. The vertices "inside" the ring, and the vertices "outside" the ring.
-
-### Donut
-We call the set of vertices between two Ring-Separators (different distances from the same vertex) a donut.
 
 ## Computing _maximum independent set_ on donuts
 In order to compute a _maximum independent set_ for a donut with the help of dynamic programming we need a tree decomposition for donut. To do so we use the spanning tree computed to separate the graph into donuts to separate the donuts in different slices. This implementation of PTAS on planar graphs uses the following algorithm to approximate a tree decomposition for a donut.

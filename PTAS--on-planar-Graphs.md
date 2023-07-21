@@ -1,4 +1,4 @@
-The following algorithm is a parameterised polynomial time approximation scheme (PTAS) to approximate solutions for problems such as _maximum independent set_ on [planar graphs](https://github.com/manuEbg/thm-ptas/wiki/Planar-Graphs). The result solutions have an approximation ration of $k/(k+1)$ and the overall complexity of PTAS is $\mathcal{O}(8^k * k^{\mathcal{O}(1)} * n)$.
+The following algorithm is a parameterised polynomial time approximation scheme (PTAS) to approximate solutions for problems such as _maximum independent set_ on [planar graphs](https://github.com/manuEbg/thm-ptas/wiki/Planar-Graphs). The result solutions have an approximation ratio of $\frac{k}{k+1}$ and the overall complexity of PTAS is $\mathcal{O}(8^k * k^{\mathcal{O}(1)} * n)$.
 
 ## Algorithm
 

@@ -1,3 +1,5 @@
+## Theory
+
 Let $G = (V, E)$ be the input graph and $N = (\chi, T)$ a nice tree decomposition over $G$ according to [these definitions](https://github.com/manuEbg/thm-ptas/wiki/Tree-Decomposition#nice-tree-decomposition).
 We define the dynamic programming table $\mathcal{M}$ as follows:
 
@@ -53,3 +55,40 @@ $$
 $$
 
 ((Only if $S_l = S_r$?))
+
+
+## Implementation
+
+The dynamic table is of the following type:
+```rust
+type DynTable = HashMap<usize, DynTableValue>;
+
+struct DynTableValue {
+    sets: Vec<DynTableValueItem>,
+}
+
+struct DynTableValueItem {
+    mis: HashSet<usize>,
+    size: isize,
+}
+```
+
+A rough overview of the algorithm is as follows:
+```rust
+let mut dyn_table: DynTable = HashMap::new();
+
+for bag in PostOrderIter::new(&ntd) {
+    let children = &node_relations.children[&bag.id];
+    let mut entry = DynTableValue::default();
+
+    // Fill the entry.
+    match children.len() {
+        0 => { ... }, // Leaf node.
+        1 => { ... }, // Introduce or forget node.
+        2 => { ... }, // Join node.
+        _ => assert!(false, "Unreachable"),
+    }
+
+    dyn_table.insert(bag.id.clone(), entry);
+}
+```

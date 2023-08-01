@@ -1,7 +1,7 @@
 ## Theory
 
 Let $G = (V, E)$ be the input graph and $N = (\chi, T)$ a nice tree decomposition over $G$ according to [these definitions](https://github.com/manuEbg/thm-ptas/wiki/Tree-Decomposition#nice-tree-decomposition).
-We define the dynamic programming table $\mathcal{M}$ as follows:
+We define the dynamic programming table $\mathcal{M}$ as follows ($\mathcal{P}(V)$ is the power set $V$):
 
 $$
 \begin{array}{lcl}
@@ -11,7 +11,7 @@ $$
 $$
 
 The table is a function that maps a specific bag ID $i$ to a set of possible maximum independent sets of vertices in the graph $G$.
-Each of these sets $S$ are mapped to the size of the possible maximum independent set $s$ which can be different from the size of $S$.
+Each of these sets $S$ is mapped to the size of the possible maximum independent set $s$ which can be different from the size of $S$.
 For convenience, we define that $\mathcal{M}[i, S]$ means the same as the relation $(i, S)$ in $\mathcal{M}$ and $\mathcal{M}[i]$ means the same as the application $M(i)$.
 The first returns the size of a given bag and possible MIS, the latter returns the all possible MIS for the given bag.
 

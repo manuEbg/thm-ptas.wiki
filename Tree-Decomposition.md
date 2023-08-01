@@ -16,7 +16,9 @@ A graph $G$ has a tree width of $k$ if a Tree Decomposition of G exists that has
 
 ## Nice Tree Decomposition
 
-A _nice_ tree decomposition $N = (X, T)$ where $X$ is the set of bags and $T$ is the tree of a graph $G = (V, E)$ is a tree decomposition with additionals constraints. The function $B : X \to \mathcal{P}(V)$ assigns each bag its vertices. Each bag falls in one of the following four categories:
+Let $G = (V, E)$ be a graph.
+A _nice_ tree decomposition $N = (\chi, T)$ where $\chi$ is the set of bags and $T$ is the tree over $G$, is a tree decomposition with additionals constraints.
+The function $B : \chi \to \mathcal{P}(V)$ assigns each bag its vertices. Each bag falls in one of the following four categories:
 
 |   | Kind | Definition |
 |---|------|------------|

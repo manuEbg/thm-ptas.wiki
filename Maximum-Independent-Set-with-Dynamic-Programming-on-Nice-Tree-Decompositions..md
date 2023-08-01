@@ -5,7 +5,7 @@ We define the dynamic programming table $\mathcal{M}$ as follows:
 
 $$
 \begin{array}{lcl}
-    \mathcal{M} : \mathbb{N} \longrightarrow \\{ f: \mathcal{P} \longrightarrow \mathbb{Z} \\} & \Longleftrightarrow & \mathcal{M} : \mathbb{N} \times \mathcal{P}(V) \longrightarrow \mathbb{Z}.\\
+    \mathcal{M} : \mathbb{N} \longrightarrow \\{ f: \mathcal{P}(V) \longrightarrow \mathbb{Z} \\} & \Longleftrightarrow & \mathcal{M} : \mathbb{N} \times \mathcal{P}(V) \longrightarrow \mathbb{Z}.\\
     \mathcal{M} = i \longmapsto S \longmapsto s & & (i, S) \longmapsto \mathcal{M}[i, S]
 \end{array}
 $$

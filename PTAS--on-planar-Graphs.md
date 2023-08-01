@@ -1,9 +1,9 @@
-The following algorithm is a parameterised polynomial time approximation scheme (PTAS) to approximate solutions for problems such as _maximum independent set_ on [planar graphs](https://github.com/manuEbg/thm-ptas/wiki/Planar-Graphs). The result solutions have an approximation ratio of $\frac{k}{k+1}$ and the overall complexity of PTAS is $\mathcal{O}(8^k * k^{\mathcal{O}(1)} * n)$.
+The following algorithm is a parameterized polynomial time approximation scheme (PTAS) to approximate solutions for problems such as _maximum independent set_ on [planar graphs](https://github.com/manuEbg/thm-ptas/wiki/Planar-Graphs). The result solutions have an approximation ratio of $\frac{k}{k+1}$ and the overall complexity of PTAS is $\mathcal{O}(8^k * k^{\mathcal{O}(1)} * n)$.
 
 ## Algorithm
 
 The algorithm requires a parameter $k > 1$.
-And performs multiple rounds. One for each $k_i \in \\{2,...,k\\}$. 
+And performs multiple rounds. One for each $i \in \\{0,...,k\\}$. 
 
 1. use BFS to assign each vertex of the graph a level
 2. $\forall i : 0 \leq i \leq k$ compute an independent set with params $k$ and $i$

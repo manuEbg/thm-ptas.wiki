@@ -25,31 +25,31 @@ $$
 \end{array}
 $$
 
-__Introduce nodes__ with bag $p$, child $c$ and vertex $v$ where $B(p) = B(c) \cup \\{v\\}:$
+__Introduce nodes__ with bag $i$, child $c$ and vertex $v$ where $v \notin B(c) \land B(i) = B(c) \cup \\{v\\}:$
 
 $$
 \begin{array}{rl}
     \forall S \in \mathcal{M}[c]:\\
-    1. & \mathcal{M}[p, S] = \mathcal{M}[c, S]\\
-    2. & \mathcal{M}[p, S \cup \\{ v \\}] = \left \\{ \begin{array}{ll}
+    1. & \mathcal{M}[i, S] = \mathcal{M}[c, S]\\
+    2. & \mathcal{M}[i, S \cup \\{ v \\}] = \left \\{ \begin{array}{ll}
          \mathcal{M}[c, S] + 1 & \text{if} \\; S \cup \\{ u\\} \\; \text{is independent},\\
         -\infty & \text{otherwise}.
     \end{array} \right.\\
 \end{array}
 $$
 
-__Forget nodes__ with bag $p$, child $c$ and vertex $v$ where $B(p) \cup \\{v\\} = B(c):$
+__Forget nodes__ with bag $i$, child $c$ and vertex $v$ where $v \notin B(i) \land B(i) \cup \\{v\\} = B(c):$
 
 $$
-\forall S \in \mathcal{M}[c]: \mathcal{M}[p, S] = max \textbraceleft \mathcal{M}[c, S], \mathcal{M}[c, S \cup \\{v\\}] \textbraceright
+\forall S \in \mathcal{M}[c]: \mathcal{M}[i, S] = max \textbraceleft \mathcal{M}[c, S], \mathcal{M}[c, S \cup \\{v\\}] \textbraceright
 $$
 
-((Maybe just $v \notin S \implies \mathcal{M}[p, S] = max\\{ \dots \\}$?))
+((Maybe just $v \notin S \implies \mathcal{M}[i, S] = max\\{ \dots \\}$?))
 
-__Join nodes__ with bag $p$, left child $c_l$ and right child $c_r$ where $B(p) = B(c_l) = B(c_r):$
+__Join nodes__ with bag $i$, left child $c_l$ and right child $c_r$ where $B(i) = B(c_l) = B(c_r):$
 
 $$
-\forall S_l \in \mathcal{M}[c_l]: \forall S_r \in \mathcal{M}[c_r]: S_l = S_r \implies \mathcal{M}[p, S_l] = \mathcal{M}[c_l, S_l] + \mathcal{M}[c_r, S_r] - |S_l|
+\forall S_l \in \mathcal{M}[c_l]: \forall S_r \in \mathcal{M}[c_r]: S_l = S_r \implies \mathcal{M}[i, S_l] = \mathcal{M}[c_l, S_l] + \mathcal{M}[c_r, S_r] - |S_l|
 $$
 
 ((Only if $S_l = S_r$?))

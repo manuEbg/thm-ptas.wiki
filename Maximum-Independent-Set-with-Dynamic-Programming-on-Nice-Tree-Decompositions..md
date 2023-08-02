@@ -9,7 +9,7 @@ $$
 \begin{array}{rcl}
   \mathcal{M} : \mathbb{N} \times \mathcal{P}(V) & \longrightarrow & \mathbb{Z}\\
   (i, S) & \longmapsto & s\\
-  \mathcal{M}[i, S] & \equiv & M(i, S)
+  \mathcal{M}[i, S] & \overset{\text{def}}{=} & M(i, S)
 \end{array}
 $$
 

@@ -17,7 +17,7 @@ The table maps a tuple of a bag ID and subset of said bag to its maximum indepen
 For convenience, we define that $\mathcal{M}[i, S]$ means the same as the application $\mathcal{M}(i, S)$ to treat it more like a table than a function.
 Consider the bag with ID $5$ and $B(5) = \\{v_0, v_1\\}$.
 The subsets of $B(5)$ are $\\{ \emptyset, \\{v_0\\}, \\{v_1\\}, \\{v_0, v_1\\} \\}$.
-The table now maps $\mathcal{M}[5, \emptyset] = s_1$, $\mathcal{M}[5, \\{v_0\\}] = s_2$, $\mathcal{M}[5, \\{v_1\\}] = s_3$ and $\mathcal{M}[5, \\{v_0, v_1\\}] = s_4$ where $s_1, s_2, s_3, s_4$ are the sizes of the maximum independent set.
+The table maps $\mathcal{M}[5, \emptyset] = s_1$, $\mathcal{M}[5, \\{v_0\\}] = s_2$, $\mathcal{M}[5, \\{v_1\\}] = s_3$ and $\mathcal{M}[5, \\{v_0, v_1\\}] = s_4$ where $s_1, s_2, s_3, s_4$ are the sizes of the maximum independent set.
 
 To compute the maximum independent set, we traverse the Nice Tree Decomposition $N$ in post-order.
 Depending on the type of bag we perform the following calculations:

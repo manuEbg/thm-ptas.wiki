@@ -1,5 +1,7 @@
 ## Theory
 
+Main source: [Parameterized Algorithms](https://link.springer.com/book/10.1007/978-3-319-21275-3) by Cygan, M. and others from 2015.
+
 Let $G = (V, E)$ be the input graph and $N = (\chi, T)$ a nice tree decomposition over $G$ according to [these definitions](https://github.com/manuEbg/thm-ptas/wiki/Tree-Decomposition#nice-tree-decomposition).
 We define the dynamic programming table $\mathcal{M}$ as follows ($\mathcal{P}(V)$ is the power set of $V$):
 
@@ -12,7 +14,7 @@ $$
 
 The table is a function that maps a specific bag ID $i$ to a set of possible maximum independent sets of vertices in the graph $G$.
 Each of these sets $S$ is mapped to the size of the possible maximum independent set $s$ which can be different from the size of $S$.
-For convenience, we define that $\mathcal{M}[i, S]$ means the same as the relation $(i, S)$ in $\mathcal{M}$
+For convenience, we define that $\mathcal{M}[i, S]$ means the same as the relation $(i, S)$ in $\mathcal{M}$.
 This returns the size of a given bag and possible MIS.
 
 To compute the maximum independent set, we traverse the Nice Tree Decomposition $N$ in post-order.

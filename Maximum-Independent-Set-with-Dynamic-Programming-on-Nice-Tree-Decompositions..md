@@ -1,6 +1,6 @@
 ## Theory
 
-Main source: [Parameterized Algorithms](https://link.springer.com/book/10.1007/978-3-319-21275-3) by Cygan, M. and others from 2015.
+Main source: [Parameterized Algorithms](https://link.springer.com/book/10.1007/978-3-319-21275-3), page 162-167 by Cygan, M. and others from 2015.
 
 Let $G = (V, E)$ be the input graph and $N = (\chi, T)$ a nice tree decomposition over $G$ according to [these definitions](https://github.com/manuEbg/thm-ptas/wiki/Tree-Decomposition#nice-tree-decomposition).
 We define the dynamic programming table $\mathcal{M}$ as follows ($\mathcal{P}(V)$ is the power set of $V$):

@@ -4,9 +4,9 @@ Let $G = (V, E)$ be the input graph and $N = (\chi, T)$ a nice tree decompositio
 We define the dynamic programming table $\mathcal{M}$ as follows ($\mathcal{P}(V)$ is the power set of $V$):
 
 $$
-\begin{array}{lcl}
-    \mathcal{M} : \mathbb{N} \longrightarrow \\{ f: \mathcal{P}(V) \longrightarrow \mathbb{Z} \\} & \Longleftrightarrow & \mathcal{M} : \mathbb{N} \times \mathcal{P}(V) \longrightarrow \mathbb{Z}.\\
-    \mathcal{M} = i \longmapsto S \longmapsto s & & (i, S) \longmapsto \mathcal{M}[i, S]
+\begin{array}{rcl}
+  \mathcal{M} : \mathbb{N} \times \mathcal{P}(V) & \longrightarrow & \mathbb{Z}\\
+  (i, S) & \longmapsto & \mathcal{M}[i, S]
 \end{array}
 $$
 

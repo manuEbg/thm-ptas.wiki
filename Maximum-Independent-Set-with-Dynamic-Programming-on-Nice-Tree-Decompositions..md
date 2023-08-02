@@ -36,7 +36,7 @@ __Introduce nodes__ with bag $i$, child $c$ and vertex $v$ where $v \notin B(c) 
 $$
 \forall S \in \mathcal{P}(B(i)): \mathcal{M}[i, S] = \left \\{ \begin{array}{ll}
     \mathcal{M}[c, S] & \text{if} \\; v \notin S\\
-    \mathcal{M}[c, S \setminus \\{ v \\}] + 1 & \text{if} \\; v \in S \land S \cup \\{ v\\} \\; \text{is independent},\\
+    \mathcal{M}[c, S \setminus \\{ v \\}] + 1 & \text{if} \\; v \in S \; \text{and} \; S \\; \text{is independent},\\
     -\infty & \text{otherwise}.
 \end{array} \right.\\
 $$

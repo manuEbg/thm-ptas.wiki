@@ -12,8 +12,8 @@ $$
 
 The table is a function that maps a specific bag ID $i$ to a set of possible maximum independent sets of vertices in the graph $G$.
 Each of these sets $S$ is mapped to the size of the possible maximum independent set $s$ which can be different from the size of $S$.
-For convenience, we define that $\mathcal{M}[i, S]$ means the same as the relation $(i, S)$ in $\mathcal{M}$ and $\mathcal{M}[i]$ means the same as the application $M(i)$.
-The first returns the size of a given bag and possible MIS, the latter returns all possible MIS for the given bag.
+For convenience, we define that $\mathcal{M}[i, S]$ means the same as the relation $(i, S)$ in $\mathcal{M}$
+This returns the size of a given bag and possible MIS.
 
 To compute the maximum independent set, we traverse the Nice Tree Decomposition $N$ in post-order.
 Depending on the type of bag we perform the following calculations:

@@ -72,7 +72,7 @@ The algorithm looks like this:
 
 $$
 \begin{array}{rcl}
-    f : \mathbb{N} \times \mathcal{P}(V) \times \mathcal{P}(V) & \longrightarrow & (\mathbb{N} \times \mathcal{P}(V))\\
+    f : \mathbb{N} \times \mathcal{P}(V) \times \mathcal{P}(V) & \longrightarrow & \mathbb{N} \times \mathcal{P}(V)\\
     f(i, S, S_{res}) & \longmapsto & \left \\{ \begin{array}{ll}
         S_{res} & \text{if} \\; i \\; \text{is the ID of a leaf bag},\\
         f(i', S', S_{res} \cup S) & \text{otherwise, where} \\; R[i, S] = (i', S').
@@ -135,3 +135,16 @@ for bag in PostOrderIter::new(&ntd) {
     }
 }
 ```
+
+The reconstruction table is of the following type:
+
+```rust
+type ConstructionTable = Vec<Vec<(Option<usize>, Option<usize>)>>;
+```
+
+It is used as a two dimensional table where we index by the bag ID and the i-th set.
+We recursively reconstruct the maximum independent set as described in the theory section.
+The values of the table are tuples with two optional set indices.
+- When both are `None`, the set was not independent and we do not care about it in the reconstruction.
+- When the left is `Some(i)` and the right is `None`, we have a forget or introduce node and continue with the child and its i-th set.
+- When the left and the right are `Some(i)` and `Some(j)`, we are at a join node and take the maximum from the children i-th and j-th sets.

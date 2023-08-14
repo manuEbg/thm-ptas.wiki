@@ -1,5 +1,7 @@
 ## Theory
 
+### Dynamic table
+
 Main source: [Parameterized Algorithms](https://link.springer.com/book/10.1007/978-3-319-21275-3), page 162-167 by Cygan, M. and others from 2015.
 
 Let $G = (V, E)$ be the input graph and $N = (\chi, T)$ a nice tree decomposition over $G$ according to [these definitions](https://github.com/manuEbg/thm-ptas/wiki/Tree-Decomposition#nice-tree-decomposition).
@@ -44,7 +46,7 @@ $$
 __Forget nodes__ with bag $i$, child $c$ and vertex $v$ where $v \notin B(i) \land B(i) \cup \\{v\\} = B(c):$
 
 $$
-\forall S \in \mathcal{P}(B(i)): \mathcal{M}[i, S] = max \textbraceleft \mathcal{M}[c, S], \mathcal{M}[c, S \cup \\{v\\}] \textbraceright
+\forall S \in \mathcal{P}(B(i)): \mathcal{M}[i, S] = max \\{ \mathcal{M}[c, S], \mathcal{M}[c, S \cup \\{v\\}] \\}
 $$
 
 __Join nodes__ with bag $i$, left child $c_l$ and right child $c_r$ where $B(i) = B(c_l) = B(c_r):$
@@ -53,39 +55,83 @@ $$
 \forall S \in \mathcal{P}(B(i)): \mathcal{M}[i, S] = \mathcal{M}[c_l, S] + \mathcal{M}[c_r, S] - |S|
 $$
 
+### Reconstruction
+
+For every entry in the table, we save from which child bag and which of the subsets the current set was created.
+Consider the following expression as an example.
+
+$$\mathcal{M}[i, S] = max \\{ \mathcal{M}[c, S], \mathcal{M}[c, S \cup \\{v\\}] \\}$$
+
+When $\mathcal{M}[c, S] > \mathcal{M}[c, S \cup \\{v\\}]$, then we save $R[i, S] = (c, S)$, otherwise $R[i, S] = (c, S \cup \\{v\\})$.
+
+We start the reconstruction by finding the maximum value in the entries for the root bag, giving us a bag ID $i$ (the root bag ID) and the best subset $S$.
+From any bag ID $i$ and subset $S$ of the dynamic table, we recursively evaluate $R[i, S]$ which yields $(i', S')$ and continue with $R[i', S']$ until we reach a leaf node.
+Additionally, we start with an empty set $S_{res}$ and in each step, we add the vertices from $S$: $S_{res} := S_{res} \cup S$.
+
+The algorithm looks like this:
+
+$$
+\begin{array}{rcl}
+    f : \mathbb{N} \times \mathcal{P}(V) \times \mathcal{P}(V) & \longrightarrow & (\mathbb{N} \times \mathcal{P}(V))\\
+    f(i, S, S_{res}) & \longmapsto & \left \\{ \begin{array}{ll}
+        S_{res} & \text{if} \\; i \\; \text{is the ID of a leaf bag},\\
+        f(i', S', S_{res} \cup S) & \text{otherwise, where} \\; R[i, S] = (i', S').
+    \end{array} \right.
+\end{array}
+$$
 
 ## Implementation
 
-The dynamic table is of the following type:
+The implementation is contained in the following files:
+
+```
+└───graph
+    │   mis_finder.rs
+    ├───dyn_table
+    │       dt_fast.rs
+    │       dt_normal.rs
+    ├───iterators
+    │       post_order.rs
+    │       subset.rs
+```
+
+The dynamic table has a simple and an optimized implementation that share a common trait: (location: `src/graph/mis_finder.rs`)
+
 ```rust
-type DynTable = HashMap<usize, DynTableValue>;
-
-struct DynTableValue {
-    sets: Vec<DynTableValueItem>,
-}
-
-struct DynTableValueItem {
-    mis: HashSet<usize>,
-    size: isize,
+pub trait DynTable<'a, Set>
+where
+    Set: ...,
+{
+    fn get(&self, bag_id: usize, subset: &Set) -> (usize, MisSize);
+    fn get_by_index(&self, bag_id: usize, subset_index: usize) -> (&Set, MisSize);
+    fn get_max_root_set_index(&self, root_id: usize) -> usize;
+    fn put<'b: 'a>(&'a mut self, bag_id: usize, subset: Set, size: MisSize);
+    fn add_to_mis(&self, bag_id: usize, subset_index: usize, mis: &mut HashSet<usize>);
 }
 ```
 
+The `MisSize` enum contains a valid and an invalid size.
+The latter is used to represent the negative infinity used in the algorithm.
+
 A rough overview of the algorithm is as follows:
 ```rust
-let mut dyn_table: DynTable = HashMap::new();
-
 for bag in PostOrderIter::new(&ntd) {
     let children = &node_relations.children[&bag.id];
     let mut entry = DynTableValue::default();
 
     // Fill the entry.
     match children.len() {
-        0 => { ... }, // Leaf node.
+        0 => { // Leaf node.
+            table.put(bag.id, BitSet::new(), MisSize::Valid(0));
+            table.put(
+                bag.id,
+                BitSet::from_iter(bag.vertex_set.iter().copied()),
+                MisSize::Valid(1),
+            );
+        },
         1 => { ... }, // Introduce or forget node.
         2 => { ... }, // Join node.
         _ => assert!(false, "Unreachable"),
     }
-
-    dyn_table.insert(bag.id.clone(), entry);
 }
 ```

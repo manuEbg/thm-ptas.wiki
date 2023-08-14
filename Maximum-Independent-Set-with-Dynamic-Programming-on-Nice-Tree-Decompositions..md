@@ -116,7 +116,7 @@ The latter is used to represent the negative infinity used in the algorithm.
 A rough overview of the algorithm is as follows:
 ```rust
 for bag in PostOrderIter::new(&ntd) {
-    let children = &node_relations.children[&bag.id];
+    let children = &ntd.relations.children[&bag.id];
 
     // Fill the entry.
     match children.len() {

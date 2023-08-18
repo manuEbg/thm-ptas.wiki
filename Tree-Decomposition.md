@@ -11,13 +11,14 @@ A graph $G$ has a tree width of $k$ if a Tree Decomposition of G exists that has
 
 Let $G = (V, E)$ be a graph.
 A _nice_ tree decomposition $N = (\chi, T)$ where $\chi$ is the set of bags and $T$ is the tree over $G$, is a tree decomposition with additionals constraints.
-The function $B : \chi \to \mathcal{P}(V)$ assigns each bag its vertices. Each bag falls in one of the following four categories:
+We also define $\chi$ as $\chi: \mathbb{N}_0 \longrightarrow \mathcal{P}(V)$ where $\chi_i$ yields the vertices of the $i$-th bag.
+Each bag falls in one of the following four categories:
 
 |   | Kind | Definition |
 |---|------|------------|
-| 1. | __Leaf node__ | $\forall x \in \chi : leaf(x) \Longleftrightarrow \textbar children(x) \textbar = 0 \land \textbar B(x) \textbar = 1$
-| 2. | __Introduce node__ | $\forall x \in \chi : intro(x) \Longleftrightarrow \textbar children(x) \textbar = 1 \land (root(T) = x \lor \exists ! v \in V : v \notin B(x) \land B(parent(x)) = B(x) \cup \textbraceleft v \textbraceright$) |
-| 3. | __Forget node__ | $\forall x \in \chi : forget(x) \Longleftrightarrow \textbar children(x) \textbar = 1 \land (root(T) = x \lor \exists ! v \in V : v \notin B(parent(x)) \land B(parent(x)) \cup \textbraceleft v \textbraceright = B(x))$ |
-| 4. |  __Join node__ | $\forall x \in \chi : join(x) \Longleftrightarrow \textbar children(x) \textbar = 2 \land \forall x' \in \chi : E_T(x, x') \implies B(x) = B(x')$ |
+| 1. | __Leaf node__ | $\forall i \in \chi : leaf(i) \Longleftrightarrow \textbar children(i) \textbar = 0 \land \textbar \chi_i \textbar = 1$
+| 2. | __Introduce node__ | $\forall i \in \chi : intro(i) \Longleftrightarrow \textbar children(i) \textbar = 1 \land (root(T) = i \lor \exists ! v \in V : v \notin \chi_i \land \chi_{parent(i)} = \chi_i \cup \textbraceleft v \textbraceright$) |
+| 3. | __Forget node__ | $\forall i \in \chi : forget(i) \Longleftrightarrow \textbar children(i) \textbar = 1 \land (root(T) = x \lor \exists ! v \in V : v \notin \chi_{parent(i)} \land \chi_{parent(i)} \cup \textbraceleft v \textbraceright = \chi_i)$ |
+| 4. |  __Join node__ | $\forall i \in \chi : join(i) \Longleftrightarrow \textbar children(i) \textbar = 2 \land \forall j \in \chi : E_T(i, j) \implies \chi_i = \chi_j$ |
 
 These constraints ensure that the tree decomposition is a binary tree and every bag's vertex set difference to any of its neighbors is at most 1.

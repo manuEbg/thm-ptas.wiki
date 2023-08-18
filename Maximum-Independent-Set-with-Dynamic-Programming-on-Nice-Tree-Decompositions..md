@@ -130,7 +130,7 @@ for bag in PostOrderIter::new(&ntd) {
         },
         1 => { ... }, // Introduce or forget node.
         2 => { ... }, // Join node.
-        _ => assert!(false, "Unreachable"),
+        _ => panic!("Unreachable"),
     }
 }
 ```

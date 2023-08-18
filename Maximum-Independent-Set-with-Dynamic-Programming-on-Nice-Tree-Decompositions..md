@@ -10,8 +10,8 @@ We define the dynamic programming table $\mathcal{M}$ as follows ($\mathcal{P}(V
 $$
 \begin{array}{rcl}
   \mathcal{M} : \mathbb{N} \times \mathcal{P}(V) & \longrightarrow & \mathbb{Z}\\
-  (i, S) & \longmapsto & s\\
-  \mathcal{M}[i, S] & \overset{\text{def}}{=} & M(i, S)
+  \mathcal{M}(i, S) & \longmapsto & s\\
+  \mathcal{M}[i, S] & \overset{\text{def}}{=} & \mathcal{M}(i, S)
 \end{array}
 $$
 

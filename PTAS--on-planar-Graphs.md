@@ -14,6 +14,7 @@ And performs multiple rounds. One for each $i \in \\{0,...,k\\}$.
 A round with param $k$ and $i$ consists of the following phases:
 
 1. remove each ring where $level(ring) \\; mod \\; k + 1 \equiv i$ and extract donuts
+   - we call the removed rings a ring-module
 2. Triangulate each donut
 3. Approximate tree decomposition for each donut
 4. Use tree decomposition to solve problem for each donut
@@ -33,3 +34,14 @@ Since the path from a vertex to the root of the spanning tree contained in the d
 #### Combining the solutions 
 
 Because there cannot be an edge in between two donuts, the maximum independent set of all the donuts can be combined to an independent set for $G$. Since each vertex of $G$ can only be contained in one donut the complexity to compute this independent set is $\mathcal{O}(8^k * k^{\mathcal{O}(1)} * n)$. where $n$ is the number of vertices in $G$ and $k$ is the maximal thickness of the donuts.
+
+
+#### Approximation Ratio
+
+The Algorithm finds an independent set with at least the size of $\frac{k}{k+1} \cdot |S_{opt}|$ where $S_{opt}$ is the maximum independent set of the given graph.
+ 
+Assuming each ring-module of the graph contains exactly $\frac{1}{k+1}$ vertices of $S_{opt}$ and we remove one ring-module ($\frac{1}{k + 1} \cdot |S_{opt}|$ vertices of $S_{opt}$) the resulting independent set is at least $\frac{k}{k+1} \cdot |S_{opt}|$.
+ 
+Assuming there is at least one ring-module with more than $\frac{1}{k+1}$ vertices of $S_{opt}$, then there is at least one ring-module with less than $\frac{1}{k+1}$ vertices of $S_{opt}$. 
+
+Since we iterate over all possible $i$'s we will leave this ring-module and compute a independent set with the earlier mentionen approximation ratio.

@@ -3,7 +3,7 @@
 
 ### Vertex merging in the DCEL
 
-####
+#### Simple triangle
 
 Let $u, v, w \in V$ and $a_1, ..., a_6$ be arcs of the DCEL.
 Let $a_4, a_5$ and $a_6$ form the inner face of this triangle and $a_1, a_2$ and $a_3$ form other faces.

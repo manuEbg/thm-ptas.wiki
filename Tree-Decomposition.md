@@ -1,6 +1,6 @@
 A Tree Decomposition $(\chi, T)$ of a graph $G = (V, E)$ is a mapping into a tree $T$ such that each vertex (usually called a _bag_) $\chi \subset V$ of the tree $T$ contains a set of vertices from the original graph $G$ that meets the following requirement:
 
-- if vertices $u$ and $v$ are adjacent in $G$ there is a Bag $\chi_i$ in $T$ containing both vertices $u$ and $v$.
+- if vertices $u$ and $v$ are adjacent in $G$ there is a Bag $\chi_i \in \chi$ such that $u, v \in \chi_i$.
 - for a vertex $v \in G$ the set of bags $\\{\chi_v \\; \textbar \\; \forall \chi_i \in T: v \in \chi_i\\}$ form a subtree in $T$.
 
 ## Tree Width

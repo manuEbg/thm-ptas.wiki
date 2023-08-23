@@ -1,5 +1,8 @@
-## Doubly Connected Edge List (DCEL)
+A planar graph is a graph that can be drawn on a plane without intersecting edges.
 
+A planar embedding of a planar graph can be seen as a recipe for creating a planar drawing of the graph.
+
+An often-used data structure for planar embeddings is the [Doubly Connected Edge List (DCEL)](https://de.wikipedia.org/wiki/Doubly-connected_edge_list).
 
 ### Vertex merging in the DCEL
 
